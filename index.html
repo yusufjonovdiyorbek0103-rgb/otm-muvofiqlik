@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTM me'yoriy muvofiqlik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical audit, calm and exact — a licensing inspector's checklist
+   IDEA: the licensing passport table, filled in live and stamped muvofiq / muvofiq emas
+   PICTURE: the big verdict stamp with a meter of passed criteria, then the checklist
+   COLOUR and TYPE: deep green ground, lime-white, coral for deficits; Inter Tight + Inter
+   LAYOUT: verdict band on top, section links, input sections, results checklist */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1714);--ink:light-dark(#12201c,#e8efe9);--mut:light-dark(#5a6b66,#9fb1aa);--line:light-dark(#dfe6e3,#24332e);--card:light-dark(#f5f8f6,#16211d);--g:#00463c;--lime:#e6f5c8;--bad:#e2513c;--ok:#1d8a5f;--warn:#c98a00;--in:light-dark(#fff,#0b120f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(28px,4.2vw,46px)}h2{font-size:26px}h3{font-size:18px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--g);color:#fff}
+.top p{color:var(--lime);max-width:62ch;margin:.2em 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.verdict{background:#fff1;border:1px solid #ffffff33;border-radius:14px;padding:22px}
+.stamp{font:700 clamp(26px,3.6vw,40px)/1.05 "Inter Tight",sans-serif;display:inline-block;padding:8px 16px;border:3px solid currentColor;border-radius:10px;transform:rotate(-2deg)}
+.stamp.ok{color:#9ff0c4}.stamp.fail{color:#ff9d8c}.stamp.na{color:var(--lime)}
+.meter{height:12px;background:#ffffff22;border-radius:6px;overflow:hidden;margin:16px 0 6px;display:flex}
+.meter i{display:block;height:100%}
+.vlist{margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:#fff}
+.vlist li{padding:4px 0;border-top:1px solid #ffffff22}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:6px;padding:8px max(5vw,16px);white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;font-size:15px}
+.scroll a:hover{background:var(--card)}
+section{border-bottom:1px solid var(--line)}
+.lead{color:var(--mut);max-width:72ch;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 18px}
+label{display:block;font-size:14px;color:var(--mut);font-weight:500}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;min-height:44px;margin-top:4px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #7cc4a4;outline-offset:1px}
+td input,td select{margin:0;min-height:40px;padding:8px}
+input[type=number]{text-align:right}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--g);background:var(--g);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.x{background:transparent;color:var(--mut);border:0;min-width:40px;padding:0;font-size:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px 6px;border-bottom:2px solid var(--line);vertical-align:bottom}
+td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:#1d8a5f22;color:var(--ok)}.pill.fail{background:#e2513c22;color:var(--bad)}.pill.warn{background:#c98a0022;color:var(--warn)}.pill.na{background:var(--card);color:var(--mut)}
+.def{color:var(--bad);font-weight:600}
+.note{font-size:13px;color:var(--mut)}
+details{background:var(--card);border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 20px}
+.kpi{background:var(--card);border-radius:10px;padding:14px}
+.kpi b{display:block;font:700 clamp(22px,3vw,30px) "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mut)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px max(5vw,16px);border-top:1px solid var(--line)}
+.bar button{min-height:40px;padding:0 12px;font-size:14px}
+#sStat{font-size:14px;color:var(--mut);margin-right:auto}
+#sStat.err{color:var(--bad)}#sStat.okk{color:var(--ok)}
+body.ro .edit{display:none!important}
+.listt a{color:var(--ink);font-weight:600}
+@media print{.nav,.row,details,.bar,#royxat,.toast{display:none!important}.top{background:#fff;color:#000}.top p,.verdict *{color:#000!important}section{break-inside:avoid-page}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top band"><div class="wrap hero">
+  <div>
+    <h1>OTM me'yoriy talablarga javob beradimi?</h1>
+    <p>Kontingent, bino maydoni, o'quv xonalari, kadrlar va infratuzilma ma'lumotlarini kiriting — platforma VMQ-80 (litsenziyalash nizomi, oliy ta'lim pasporti) va Vazirlikning 3335-son buyrug'i me'yorlari bilan solishtirib, nima yetmayotganini aniq ko'rsatadi.</p>
+  </div>
+  <div class="verdict" aria-live="polite">
+    <div id="vName" style="font-size:14px;color:var(--lime);margin-bottom:10px"></div>
+    <div id="vStamp" class="stamp na">Ma'lumot kiriting</div>
+    <div class="meter" id="vMeter"></div>
+    <div id="vCount" style="font-size:14px;color:var(--lime)"></div>
+    <ul class="vlist" id="vList"></ul>
+  </div>
+</div></header>
+
+<nav class="nav"><div class="scroll">
+  <a href="#muassasa">1. Muassasa</a><a href="#kontingent">2. Kontingent</a><a href="#xonalar">3. O'quv xonalari</a><a href="#kadrlar">4. Kadrlar va infratuzilma</a><a href="#natija">5. Natija</a><a href="#royxat">Saqlanganlar</a>
+</div>
+<div class="bar">
+  <span id="sStat">Yangi baholash — hali saqlanmagan</span>
+  <button id="bSave" class="edit">Saqlash</button>
+  <button id="bView" class="ghost" hidden>Ko'rish havolasi</button>
+  <button id="bEditL" class="ghost edit" hidden>Tahrirlash havolasi</button>
+  <button id="bNew" class="ghost">Yangi baholash</button>
+  <button id="bPrint" class="ghost">Chop etish / PDF</button>
+</div></nav>
+
+<section id="muassasa" class="band"><div class="wrap">
+  <h2>1. Muassasa</h2>
+  <p class="lead">Bino maydoni — o'quv binolarining umumiy maydoni (m²). Hudud turar joy me'yorini belgilaydi.</p>
+  <div class="grid">
+    <label>Ta'lim tashkiloti nomi<input id="f_name" data-s="name"></label>
+    <label>Hudud<select id="f_region" data-s="region"><option value="t">Toshkent shahri</option><option value="o">Boshqa hudud</option></select></label>
+    <label>Binolarning umumiy maydoni, m²<input id="f_area" type="number" min="0" step="any" data-s="area"></label>
+  </div>
+  <div class="row">
+    <div class="edit" style="display:contents"><button id="bTmc" class="ghost">TMC yo'nalishlarini yuklash</button>
+    <button id="bDemo" class="ghost">Namuna raqamlar bilan sinash</button>
+    <button id="bClear" class="ghost">Hammasini tozalash</button></div>
+  </div>
+</div></section>
+
+<section id="kontingent" class="band"><div class="wrap">
+  <h2>2. Kontingent</h2>
+  <p class="lead">Har bir yo'nalishni me'yordagi ta'lim sohasiga biriktiring va barcha kurslar bo'yicha jami talabalarni smenalar kesimida kiriting. Hisob uchun 3335-son buyruq qoidasi ishlatiladi: kunduzgi ta'limda eng ko'p talaba o'qiydigan smena + sirtqi talabalarning ¼ qismi.</p>
+  <div class="tw"><table class="stack" id="tProg">
+    <thead><tr><th>Yo'nalish</th><th>Ta'lim sohasi (me'yor)</th><th>Bosqich</th><th class="n">1-smena</th><th class="n">2-smena</th><th class="n">3-smena (kechki)</th><th class="n">Sirtqi</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="row edit"><button id="bAddP">+ Yo'nalish qo'shish</button></div>
+</div></section>
+
+<section id="xonalar" class="band"><div class="wrap">
+  <h2>3. O'quv xonalari</h2>
+  <p class="lead">Har bir xona uchun maydon va o'rinlar sonini kiriting. Me'yor: bir o'ringa to'g'ri keladigan maydon (m²). Axborot-resurs markazi uchun me'yor bitta talabaga 0,6 m² — u umumiy hisobda tekshiriladi.</p>
+  <div class="tw"><table class="stack" id="tRoom">
+    <thead><tr><th>Xona turi</th><th>Xona raqami</th><th class="n">Maydon, m²</th><th class="n">O'rinlar soni</th><th class="n">Me'yor, m²/o'rin</th><th class="n">Talab etiladi, m²</th><th class="n">Me'yoriy sig'im</th><th>Holat</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="row edit"><button id="bAddR">+ Xona qo'shish</button></div>
+  <details class="edit"><summary>Exceldan ko'chirib qo'yish</summary>
+    <p class="note">Har qator: <b>tur raqami</b> (1–10, "O'quv xonalari o'lchovi" varag'idagi T/r), xona raqami, maydon, o'rinlar soni — Excel ustunlaridan nusxalang yoki nuqta-vergul bilan ajrating.<br>1 O'quv auditoriya · 2 Kompyuter zali · 3 Chet tili xonasi · 4 Umumnazariy laboratoriya · 5 Texnik va maxsus laboratoriya · 6 Fonozal · 7 TV bilan jihozlangan auditoriya · 8 Kurs loyihasi zali · 9 Kurs loyihasi zali (arxitektura/badiiy) · 10 Axborot-resurs markazi</p>
+    <textarea id="paste" rows="5" placeholder="1	101	66	30"></textarea>
+    <div class="row"><button id="bPaste">Xonalarga qo'shish</button></div>
+  </details>
+</div></section>
+
+<section id="kadrlar" class="band"><div class="wrap">
+  <h2>4. Kadrlar va infratuzilma</h2>
+  <p class="lead">Bo'sh qoldirilgan maydonlar "ma'lumot yo'q" deb belgilanadi va yakuniy xulosaga ta'sir qilmaydi.</p>
+  <div class="grid" id="gOther"></div>
+</div></section>
+
+<section id="natija" class="band"><div class="wrap">
+  <h2>5. Natija</h2>
+  <div class="kpis" id="kpis"></div>
+  <h3>Mezonlar bo'yicha tekshiruv</h3>
+  <div class="tw"><table class="stack" id="tRes">
+    <thead><tr><th>Mezon</th><th>Me'yor</th><th class="n">Haqiqiy</th><th class="n">Talab</th><th>Holat</th><th>Farq</th><th>Manba</th></tr></thead><tbody></tbody>
+  </table></div>
+  <h3 style="margin-top:28px">Ta'lim sohalari bo'yicha bino maydoni</h3>
+  <p class="note">Har bir soha uchun: shu sohaning eng gavjum smenasi + sohadagi sirtqi talabalarning ¼ qismi.</p>
+  <div class="tw"><table class="stack" id="tField">
+    <thead><tr><th>Ta'lim sohasi</th><th class="n">Hisobiy talabalar</th><th class="n">Me'yor, m²</th><th class="n">Minimal maydon, m²</th><th class="n">Maksimal maydon, m²</th></tr></thead><tbody></tbody>
+  </table></div>
+  <h3 style="margin-top:28px">Xona turlari bo'yicha jamlanma</h3>
+  <div class="tw"><table class="stack" id="tRType">
+    <thead><tr><th>Xona turi</th><th class="n">Soni</th><th class="n">Maydon, m²</th><th class="n">O'rinlar</th><th class="n">Me'yoriy sig'im</th><th class="n">Me'yorga mos emas</th></tr></thead><tbody></tbody>
+  </table></div>
+  <div class="row" style="margin-top:20px">
+    <button id="bCopy">Natijani Excel uchun nusxalash</button>
+    <button id="bJson" class="ghost">Barcha ma'lumotni nusxalash (JSON)</button>
+    <button id="bDel" class="ghost edit" hidden>Baholashni o'chirish</button>
+  </div>
+  <details class="edit"><summary>Saqlangan ma'lumotni yuklash (JSON)</summary>
+    <textarea id="jsonIn" rows="4"></textarea><div class="row"><button id="bLoad">Yuklash</button></div>
+  </details>
+  <p class="note">Manbalar: VMQ 21.02.2022 yildagi 80-son qarori, oliy ta'lim pasporti (lex.uz/docs/5870213, 06.01.2025 tahriri); Vazirlik buyrug'i, ro'yxat raqami 3335 (26.11.2021). "Hisob-kitob" deb belgilangan mezonlar qonunda to'g'ridan-to'g'ri yozilmagan, ichki tahlil uchun. Saqlangan baholashlarni havolasi bor har kim ko'ra oladi; tahrirlash faqat tahrirlash havolasi orqali.</p>
+</div></section>
+<section id="royxat" class="band"><div class="wrap">
+  <h2>Saqlangan baholashlar</h2>
+  <p class="lead">Bazada saqlangan barcha baholashlar. Nomini bossangiz, o'sha baholash ochiladi.</p>
+  <div class="tw"><table class="stack listt" id="tList"><thead><tr><th>Ta'lim tashkiloti</th><th>Xulosa</th><th class="n">Muvofiq</th><th class="n">Muvofiq emas</th><th>Yangilangan</th></tr></thead><tbody><tr><td colspan="5" class="note">Yuklanmoqda…</td></tr></tbody></table></div>
+  <div class="row"><button id="bList" class="ghost">Ro'yxatni yangilash</button></div>
+</div></section>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const FIELDS=[
+ {id:'tex',n:'Texnika va muhandislik',min:11.2,max:19.4},{id:'ped',n:'Pedagogika',min:8.7,max:14.5},
+ {id:'far',n:'Farmatsevtika',min:11.2,max:19.4},{id:'iqt',n:'Iqtisodiyot (va huquq)',min:7.9,max:13.1},
+ {id:'tib',n:'Tibbiyot',min:12.3,max:22.0},{id:'qx',n:"Qishloq xo'jaligi",min:11.2,max:19.4},
+ {id:'zoo',n:'Zooveterinariya',min:11.4,max:20.5},{id:'mad',n:'Madaniyat',min:15.0,max:26.0},
+ {id:'san',n:"San'at va arxitektura",min:20.0,max:33.8},{id:'bos',n:"Boshqa yo'nalishlar",min:8.7,max:14.5}];
+const ROOMS=[
+ {id:1,n:"O'quv auditoriya",k:2.2},{id:2,n:'Kompyuter zali (sinfi)',k:4},{id:3,n:'Chet tili xonasi',k:2.4},
+ {id:4,n:"Umumnazariy va umumta'lim laboratoriya",k:4},{id:5,n:'Texnik va maxsus laboratoriya',k:6},
+ {id:6,n:'Fonozal (alohida kabinali)',k:3},{id:7,n:"O'TV bilan jihozlangan auditoriya",k:2.4},
+ {id:8,n:'Kurs loyihasi / BMI zali',k:3.6},{id:9,n:'Kurs loyihasi zali (arxitektura, badiiy)',k:6},
+ {id:10,n:'Axborot-resurs markazi',k:0.6,arm:true}];
+const OTHER=[
+ ['units',"O'qituvchilar shtat birliklari soni"],['degB',"Ilmiy darajali o'qituvchilar ulushi — bakalavriat, %"],
+ ['degM',"Ilmiy darajali o'qituvchilar ulushi — magistratura, %"],['main',"Asosiy shtatdagi o'qituvchilar ulushi, %"],
+ ['beds',"Talabalar turar joyidagi o'rinlar soni"],['elib',"Elektron kutubxonadagi kompyuterlar"],
+ ['armpc',"ARMdagi kompyuterlar"],['inet',"20 Mbit/s internetga ulangan kompyuterlar, %"],
+ ['wifi',"Wi-Fi qamrovi (hudud), %"],['sport','Sport zal']];
+const TMC=[["Foundation — o'quv birinchi yili",'bos','b'],['Biznes va menejment','iqt','b'],['Xalqaro buxgalteriya hisobi','iqt','b'],
+ ['Kompyuter texnologiyalari','tex','b'],['Xalqaro logistika va savdo moliyasi','iqt','b'],['Turizm va mehmonxona ishi','bos','b'],
+ ['Iqtisodiyot','iqt','b'],['Bank ishi va audit','iqt','b'],['Moliya va moliyaviy texnologiyalar','iqt','b'],['Buxgalteriya va audit','iqt','b'],
+ ['Logistika','iqt','b'],["Filologiya va tillarni o'qitish",'ped','b'],['Psixologiya','bos','b'],['Pedagogika','ped','b'],
+ ["Boshlang'ich ta'lim",'ped','b'],["Maktabgacha ta'lim",'ped','b'],['Axborot tizimlari va texnologiyalar','tex','b'],
+ ['Biznes boshqaruvi magistraturasi','iqt','m'],['Iqtisodiyot magistratura','iqt','m']];
+const SB='https://ybynahyrskxalxowkxwo.supabase.co',SK='sb_publishable_Q6tEHcVViVa9dJ35BvGT1Q_1Nni3lJk';
+const DRAFT='otm-draft-v1',KEYS='otm-keys-v1';
+const blank=()=>({name:'',region:'t',area:'',progs:[],rooms:[],o:{}});
+let S=blank();
+const qs=new URLSearchParams(location.search);
+const cur={id:qs.get('id'),key:qs.get('key'),editable:true,dirty:false,saving:false};
+const keys=(()=>{try{return JSON.parse(localStorage.getItem(KEYS)||'{}')}catch(e){return {}}})();
+const putKey=(id,k)=>{keys[id]=k;try{localStorage.setItem(KEYS,JSON.stringify(keys))}catch(e){}};
+if(cur.id&&cur.key)putKey(cur.id,cur.key);
+if(cur.id&&!cur.key)cur.key=keys[cur.id]||null;
+if(cur.id)cur.editable=!!cur.key;
+else{try{const j=localStorage.getItem(DRAFT);if(j)S=Object.assign(blank(),JSON.parse(j))}catch(e){}}
+const rpc=async(fn,body)=>{const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+ if(!r.ok)throw new Error('Server javobi: '+r.status);return r.status===204?null:r.json()};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v===''||v==null)return null;const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:null};
+const n0=v=>num(v)||0;
+const fmt=(v,d=0)=>v==null||!isFinite(v)?'—':v.toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g,' ').replace('.',',');
+let saveT=0;
+const stat=(t,c='')=>{const e=$('sStat');e.textContent=t;e.className=c};
+const save=()=>{if(!cur.editable)return;if(!cur.id){try{localStorage.setItem(DRAFT,JSON.stringify(S))}catch(e){};return}
+ cur.dirty=true;stat('Saqlanmagan o\'zgarishlar bor…');clearTimeout(saveT);saveT=setTimeout(()=>doSave(true),2500)};
+const viewUrl=()=>location.origin+location.pathname+'?id='+cur.id;
+const editUrl=()=>viewUrl()+'&key='+cur.key;
+const tm=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('ru-RU')+' '+x.toTimeString().slice(0,5)};
+async function doSave(auto){
+ if(!cur.editable||cur.saving)return;cur.saving=true;clearTimeout(saveT);stat('Saqlanmoqda…');cur.dirty=false;let bad=0;
+ try{const sum=window.__SUM||{};
+  if(!cur.id){const r=await rpc('otm_create',{p_name:S.name,p_data:S,p_summary:sum});const row=Array.isArray(r)?r[0]:r;
+   cur.id=row.id;cur.key=row.edit_key;putKey(cur.id,cur.key);try{localStorage.removeItem(DRAFT)}catch(e){}
+   history.replaceState(null,'','?id='+cur.id);showLinks();toast('Saqlandi — havolalar tayyor')}
+  else{const ok=await rpc('otm_update',{p_id:cur.id,p_key:cur.key,p_name:S.name,p_data:S,p_summary:sum});
+   if(ok!==true)throw new Error("Tahrirlash huquqi yo'q");if(!auto)toast('Saqlandi')}
+  stat(cur.dirty?'Saqlanmagan o\'zgarishlar bor…':'Saqlandi · '+tm(new Date()),'okk');loadList()}
+ catch(e){bad=1;cur.dirty=true;stat('Saqlab bo\'lmadi: '+e.message,'err')}
+ finally{cur.saving=false;if(cur.dirty&&!bad)save()}}
+function showLinks(){$('bView').hidden=!cur.id;$('bEditL').hidden=!(cur.id&&cur.key);$('bDel').hidden=!(cur.id&&cur.key)}
+function applyRO(){document.body.classList.toggle('ro',!cur.editable);if(!cur.editable)document.querySelectorAll('#muassasa input,#muassasa select,#kontingent input,#kontingent select,#xonalar input,#xonalar select,#kadrlar input,#kadrlar select').forEach(e=>e.disabled=true)}
+async function loadList(){try{const L=await rpc('otm_list');
+ $('tList').tBodies[0].innerHTML=L&&L.length?L.map(a=>{const m=a.summary||{};return `<tr><td><a href="?id=${encodeURIComponent(a.id)}">${esc(a.name||'Nomsiz')}</a>${a.id===cur.id?' <span class="note">(ochiq)</span>':''}</td><td><span class="pill ${esc(m.cls||'na')}">${esc(m.stamp||'—')}</span></td><td class="n">${Number(m.ok)||0}</td><td class="n">${Number(m.fail)||0}</td><td>${esc(tm(a.updated_at))}</td></tr>`}).join('')
+ :`<tr><td colspan="5" class="note">Hali saqlangan baholash yo'q.</td></tr>`}
+ catch(e){$('tList').tBodies[0].innerHTML=`<tr><td colspan="5" class="note">Ro'yxatni yuklab bo'lmadi (${esc(e.message)}).</td></tr>`}}
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)};
+const fOpts=v=>FIELDS.map(f=>`<option value="${f.id}"${f.id===v?' selected':''}>${esc(f.n)}</option>`).join('');
+const rOpts=v=>ROOMS.map(r=>`<option value="${r.id}"${r.id==v?' selected':''}>${r.id}. ${esc(r.n)}</option>`).join('');
+
+function drawProgs(){
+ $('tProg').tBodies[0].innerHTML=S.progs.length?S.progs.map((p,i)=>`<tr>
+  <td><input data-p="${i}" data-k="name" value="${esc(p.name)}" aria-label="Yo'nalish"></td>
+  <td><select data-p="${i}" data-k="field">${fOpts(p.field)}</select></td>
+  <td><select data-p="${i}" data-k="lvl"><option value="b"${p.lvl==='b'?' selected':''}>Bakalavr</option><option value="m"${p.lvl==='m'?' selected':''}>Magistr</option></select></td>
+  ${['s1','s2','s3','sir'].map(k=>`<td class="n"><input type="number" min="0" data-p="${i}" data-k="${k}" value="${esc(p[k])}"></td>`).join('')}
+  <td><button class="x edit" data-dp="${i}" aria-label="O'chirish">×</button></td></tr>`).join('')
+  :`<tr><td colspan="8" class="note">Hali yo'nalish yo'q — qo'shing yoki TMC ro'yxatini yuklang.</td></tr>`;
+}
+function drawRooms(){
+ $('tRoom').tBodies[0].innerHTML=S.rooms.length?S.rooms.map((r,i)=>`<tr>
+  <td><select data-r="${i}" data-k="type">${rOpts(r.type)}</select></td>
+  <td><input data-r="${i}" data-k="no" value="${esc(r.no)}"></td>
+  <td class="n"><input type="number" min="0" step="any" data-r="${i}" data-k="area" value="${esc(r.area)}"></td>
+  <td class="n"><input type="number" min="0" data-r="${i}" data-k="seats" value="${esc(r.seats)}"></td>
+  <td class="n" id="rk${i}"></td><td class="n" id="rq${i}"></td><td class="n" id="rc${i}"></td><td id="rs${i}"></td>
+  <td><button class="x edit" data-dr="${i}" aria-label="O'chirish">×</button></td></tr>`).join('')
+  :`<tr><td colspan="9" class="note">Hali xona kiritilmagan.</td></tr>`;
+}
+function drawOther(){
+ $('gOther').innerHTML=OTHER.map(([k,l])=>k==='sport'
+  ?`<label>${l}<select data-o="sport"><option value="">— tanlang —</option><option value="0">Yo'q</option><option value="1">Bor (12×24 m)</option><option value="2">Bor (18×36 m)</option></select></label>`
+  :`<label>${l}<input type="number" min="0" step="any" data-o="${k}"></label>`).join('');
+ document.querySelectorAll('[data-o]').forEach(e=>e.value=S.o[e.dataset.o]??'');
+}
+function fillTop(){$('f_name').value=S.name;$('f_region').value=S.region;$('f_area').value=S.area}
+
+function compute(){
+ const P=S.progs,sh=[0,0,0];let sir=0;
+ P.forEach(p=>{sh[0]+=n0(p.s1);sh[1]+=n0(p.s2);sh[2]+=n0(p.s3);sir+=n0(p.sir)});
+ const kund=sh[0]+sh[1]+sh[2],total=kund+sir,pk=sh.indexOf(Math.max(...sh)),base=sh[pk]+sir/4;
+ const fs={};P.forEach(p=>{const a=fs[p.field]||(fs[p.field]=[0,0,0,0]);a[0]+=n0(p.s1);a[1]+=n0(p.s2);a[2]+=n0(p.s3);a[3]+=n0(p.sir)});
+ const fb={};for(const k in fs){const a=fs[k];fb[k]=Math.max(a[0],a[1],a[2])+a[3]/4}
+ const fbSum=Object.values(fb).reduce((x,y)=>x+y,0);
+ let aMin=0,aMax=0;FIELDS.forEach(f=>{const b=fb[f.id]||0;aMin+=b*f.min;aMax+=b*f.max});
+ const rooms=S.rooms.map(r=>{const t=ROOMS.find(x=>x.id==r.type)||ROOMS[0],a=num(r.area),s=num(r.seats);
+  const cap=a==null?null:Math.floor(a/t.k+1e-9),req=s==null?null:s*t.k;
+  const st=t.arm?'na':(a==null||s==null)?'na':a+1e-9>=req?'ok':'fail';
+  return {t,a,s,cap,req,st,eff:t.arm||a==null?0:Math.min(s??cap,cap)}});
+ const cap=rooms.reduce((x,r)=>x+r.eff,0),armA=rooms.filter(r=>r.t.arm).reduce((x,r)=>x+(r.a||0),0);
+ const badRooms=rooms.filter(r=>r.st==='fail').length;
+ const mag=P.some(p=>p.lvl==='m'&&(n0(p.s1)+n0(p.s2)+n0(p.s3)+n0(p.sir))>0);
+ const o=k=>num(S.o[k]),area=num(S.area),has=total>0;
+ const C=[];
+ const add=(g,norm,val,req,st,diff,src)=>C.push({g,norm,val,req,st,diff,src});
+ const ge=(v,r)=>v==null||r==null?'na':v+1e-9>=r?'ok':'fail';
+ add("Bino maydoni (ta'lim sohalari bo'yicha)",'Har bir talabaga sohaga qarab 7,9–33,8 m²',area,has?aMin:null,has?ge(area,aMin):'na',
+  area!=null&&has?(area<aMin?`${fmt(aMin-area,1)} m² yetmaydi (≈${fmt((aMin-area)/(aMin/fbSum))} talabaga ortiqcha)`:`+${fmt(area-aMin,1)} m² zaxira`):'',"VMQ-80, 8-band; 3335, 1a");
+ add("Bino sig'imi","Jami talabalar o'quv binolari quvvatidan 2 baravardan oshmasligi",total,cap?2*cap:null,
+  cap&&has?(total<=2*cap?'ok':'fail'):'na',cap&&has?(total>2*cap?`${fmt(total-2*cap)} talaba ortiqcha`:`yana ${fmt(2*cap-total)} talaba sig'adi`):'',"VMQ-80, 3-band");
+ add("Eng gavjum smena sig'imi","Bir smenadagi talabalar ≤ o'quv o'rinlari (hisob-kitob)",has?sh[pk]:null,cap||null,
+  cap&&has?(sh[pk]<=cap?'ok':'warn'):'na',cap&&has&&sh[pk]>cap?`${fmt(sh[pk]-cap)} o'rin yetmaydi (${pk+1}-smena)`:'',"Hisob-kitob");
+ add("O'quv xonalari me'yori",'Har bir xona: o\'rinlar × m²/o\'rin ≤ xona maydoni',rooms.length-badRooms,rooms.filter(r=>r.st!=='na').length||null,
+  rooms.some(r=>r.st!=='na')?(badRooms?'fail':'ok'):'na',badRooms?`${badRooms} ta xona me'yorga mos emas`:'',"VMQ-80, 9b; 3335, 1b");
+ add("Axborot-resurs markazi maydoni",'Har bir talabaga 0,6 m²',armA||null,has?base*0.6:null,has&&armA?ge(armA,base*0.6):'na',
+  armA&&has&&armA<base*0.6?`${fmt(base*0.6-armA,1)} m² yetmaydi`:'',"VMQ-80, 9b");
+ const u=o('units');
+ add("Talaba / o'qituvchi nisbati",'1 shtat birligiga 12–16 talaba',u&&has?total/u:null,16,u&&has?(total/u<=16+1e-9?'ok':'fail'):'na',
+  u&&has&&total/u>16?`${fmt(Math.ceil(total/16)-u)} shtat birligi yetmaydi`:'',"VMQ-80, 4-band");
+ add("Ilmiy salohiyat — bakalavriat",'≥ 35%',o('degB'),35,ge(o('degB'),35),o('degB')!=null&&o('degB')<35?`${fmt(35-o('degB'),1)} foiz punkt kam`:'',"VMQ-80, 5a");
+ if(mag)add("Ilmiy salohiyat — magistratura",'≥ 60% (yangi mutaxassislik uchun 3335 bo\'yicha 100%)',o('degM'),60,ge(o('degM'),60),o('degM')!=null&&o('degM')<60?`${fmt(60-o('degM'),1)} foiz punkt kam`:'',"VMQ-80, 5a");
+ add("Asosiy shtatdagi o'qituvchilar",'≥ 70%',o('main'),70,ge(o('main'),70),o('main')!=null&&o('main')<70?`${fmt(70-o('main'),1)} foiz punkt kam`:'',"VMQ-80, 5b");
+ const dv=S.region==='t'?5:10,bedReq=Math.ceil(kund/dv);
+ add("Talabalar turar joyi",`Har ${dv} kunduzgi talabaga 1 o'rin`,o('beds'),kund?bedReq:null,kund?ge(o('beds'),bedReq):'na',
+  o('beds')!=null&&kund&&o('beds')<bedReq?`${fmt(bedReq-o('beds'))} o'rin yetmaydi`:'',"VMQ-80, 9-band");
+ add("Elektron kutubxona",'≥ 60 kompyuter',o('elib'),60,ge(o('elib'),60),o('elib')!=null&&o('elib')<60?`${fmt(60-o('elib'))} ta kam`:'',"VMQ-80, 2a");
+ add("Axborot-resurs markazi jihozlari",'≥ 20 kompyuter, skaner, nusxa ko\'chirish',o('armpc'),20,ge(o('armpc'),20),o('armpc')!=null&&o('armpc')<20?`${fmt(20-o('armpc'))} ta kam`:'',"VMQ-80, 2b");
+ add("Internet",'Kompyuterlarning ≥ 75% i 20 Mbit/s',o('inet'),75,ge(o('inet'),75),'',"VMQ-80, 10-band");
+ add("Wi-Fi qamrovi",'Hududning ≥ 50%',o('wifi'),50,ge(o('wifi'),50),'',"VMQ-80, 10-band");
+ const sp=S.o.sport;add("Sport zal",'12×24 m yoki 18×36 m',sp===''||sp==null?null:+sp?1:0,1,sp===''||sp==null?'na':+sp?'ok':'fail',sp==='0'?"Sport zal yo'q":'',"VMQ-80, 9b");
+ return {sh,sir,kund,total,pk,base,fb,aMin,aMax,rooms,cap,armA,C,area};
+}
+
+const ST={ok:'Muvofiq',fail:'Muvofiq emas',warn:'Diqqat',na:"Ma'lumot yo'q"};
+function render(){
+ save();const R=compute();
+ R.rooms.forEach((r,i)=>{if(!$('rk'+i))return;$('rk'+i).textContent=fmt(r.t.k,1);$('rq'+i).textContent=r.t.arm?'—':fmt(r.req,1);
+  $('rc'+i).textContent=r.t.arm?'—':fmt(r.cap);$('rs'+i).innerHTML=r.t.arm?'<span class="pill na">Umumiy hisobda</span>':`<span class="pill ${r.st}">${ST[r.st]}</span>${r.st==='fail'?` <span class="note">${fmt(r.req-r.a,1)} m² kam</span>`:''}`});
+ const c={ok:0,fail:0,warn:0,na:0};R.C.forEach(x=>c[x.st]++);const ev=c.ok+c.fail+c.warn;
+ $('vName').textContent=S.name||"Ta'lim tashkiloti nomi kiritilmagan";
+ const vs=$('vStamp');
+ if(!ev){vs.className='stamp na';vs.textContent="Ma'lumot kiriting"}
+ else if(c.fail){vs.className='stamp fail';vs.textContent='Talabga javob bermaydi'}
+ else{vs.className='stamp ok';vs.textContent=c.na?'Kiritilganlar bo\'yicha muvofiq':'Talabga javob beradi'}
+ const tot=R.C.length;$('vMeter').innerHTML=[['ok','#6fe0a8'],['warn','#f2c14e'],['fail','#ff7a66']].map(([k,col])=>`<i style="width:${c[k]/tot*100}%;background:${col}"></i>`).join('');
+ $('vCount').textContent=`${c.ok} muvofiq · ${c.fail} muvofiq emas · ${c.warn} diqqat · ${c.na} ma'lumot yo'q (jami ${tot} mezon)`;
+ $('vList').innerHTML=R.C.filter(x=>x.st==='fail'||x.st==='warn').slice(0,5).map(x=>`<li><b>${esc(x.g)}:</b> ${esc(x.diff||ST[x.st])}</li>`).join('');
+ $('kpis').innerHTML=[[fmt(R.total),'Jami talabalar (barcha shakllar)'],[fmt(R.base,1),`Hisobiy kontingent (${R.pk+1}-smena + sirtqi ¼)`],
+  [fmt(R.aMin,0)+' m²','Minimal talab etilgan maydon'],[fmt(R.area)+' m²','Mavjud maydon'],[fmt(R.cap),"O'quv binolari quvvati (o'rin)"],[fmt(2*R.cap),"Ruxsat etilgan maks. talaba (2× quvvat)"]]
+  .map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+ const dg=v=>v==null?'—':Number.isInteger(v)?fmt(v):fmt(v,1);
+ $('tRes').tBodies[0].innerHTML=R.C.map(x=>`<tr><td><b>${esc(x.g)}</b></td><td>${esc(x.norm)}</td><td class="n">${dg(x.val)}</td><td class="n">${dg(x.req)}</td><td><span class="pill ${x.st}">${ST[x.st]}</span></td><td class="${x.st==='fail'||x.st==='warn'?'def':''}">${esc(x.diff)}</td><td class="note">${esc(x.src)}</td></tr>`).join('');
+ const fr=FIELDS.filter(f=>R.fb[f.id]);
+ $('tField').tBodies[0].innerHTML=fr.length?fr.map(f=>{const b=R.fb[f.id];return `<tr><td>${esc(f.n)}</td><td class="n">${fmt(b,1)}</td><td class="n">${fmt(f.min,1)}–${fmt(f.max,1)}</td><td class="n">${fmt(b*f.min,1)}</td><td class="n">${fmt(b*f.max,1)}</td></tr>`}).join('')
+  +`<tr><td><b>Jami</b></td><td class="n"><b>${fmt(fr.reduce((x,f)=>x+R.fb[f.id],0),1)}</b></td><td></td><td class="n"><b>${fmt(R.aMin,1)}</b></td><td class="n"><b>${fmt(R.aMax,1)}</b></td></tr>`
+  :`<tr><td colspan="5" class="note">Kontingent kiritilmagan.</td></tr>`;
+ const rt=ROOMS.map(t=>{const rs=R.rooms.filter(r=>r.t===t);return {t,n:rs.length,a:rs.reduce((x,r)=>x+(r.a||0),0),s:rs.reduce((x,r)=>x+(r.s||0),0),c:rs.reduce((x,r)=>x+(r.cap||0),0),b:rs.filter(r=>r.st==='fail').length}}).filter(x=>x.n);
+ $('tRType').tBodies[0].innerHTML=rt.length?rt.map(x=>`<tr><td>${esc(x.t.n)}</td><td class="n">${x.n}</td><td class="n">${fmt(x.a,1)}</td><td class="n">${fmt(x.s)}</td><td class="n">${x.t.arm?'—':fmt(x.c)}</td><td class="n ${x.b?'def':''}">${x.b||''}</td></tr>`).join(''):`<tr><td colspan="6" class="note">Xona kiritilmagan.</td></tr>`;
+ window.__R=R;window.__SUM={stamp:vs.textContent,cls:vs.className.replace('stamp ','')==='na'?'na':vs.className.replace('stamp ',''),ok:c.ok,fail:c.fail,warn:c.warn,na:c.na,total:tot};
+}
+
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.s){S[d.s]=t.value}else if(d.p!=null){S.progs[d.p][d.k]=t.value}else if(d.r!=null){S.rooms[d.r][d.k]=d.k==='type'?+t.value:t.value}else if(d.o){S.o[d.o]=t.value}else return;render()});
+document.addEventListener('change',e=>{if(e.target.matches('select'))e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.dp!=null){S.progs.splice(+d.dp,1);drawProgs();render()}
+ if(d.dr!=null){S.rooms.splice(+d.dr,1);drawRooms();render()}});
+const mkP=(name='',field='iqt',lvl='b')=>({name,field,lvl,s1:'',s2:'',s3:'',sir:''});
+$('bAddP').onclick=()=>{S.progs.push(mkP());drawProgs();render()};
+$('bAddR').onclick=()=>{S.rooms.push({type:1,no:'',area:'',seats:''});drawRooms();render()};
+$('bTmc').onclick=()=>{S.name=S.name||'TMC Institute of Tashkent';S.progs=TMC.map(([n,f,l])=>mkP(n,f,l));fillTop();drawProgs();render();toast("TMC yo'nalishlari yuklandi")};
+$('bDemo').onclick=()=>{
+ S.name='Namuna OTM (sinov raqamlari)';S.region='t';S.area='30000';
+ S.progs=TMC.map(([n,f,l],i)=>Object.assign(mkP(n,f,l),{s1:String(l==='m'?0:120+(i*37)%140),s2:String(l==='m'?0:(i*53)%90),s3:String(l==='m'?60:0),sir:String(i%3?0:80)}));
+ S.rooms=[];const R=[[1,40,66,30],[2,10,64,15],[3,12,58,24],[4,4,96,24],[7,8,108,45],[8,3,90,25],[10,1,450,0]];let no=100;
+ R.forEach(([t,c,a,s])=>{for(let k=0;k<c;k++)S.rooms.push({type:t,no:String(++no),area:String(a+(k%3===0&&t===1?-6:0)),seats:String(s)})});
+ S.o={units:'190',degB:'31',degM:'64',main:'72',beds:'420',elib:'60',armpc:'24',inet:'80',wifi:'55',sport:'1'};
+ fillTop();drawProgs();drawRooms();drawOther();render();toast("Namuna (sinov) raqamlari kiritildi")};
+$('bClear').onclick=()=>{if(t2){S=blank();fillTop();drawProgs();drawRooms();drawOther();render();toast('Tozalandi');t2=0;$('bClear').textContent='Hammasini tozalash'}else{t2=1;$('bClear').textContent='Tasdiqlash uchun yana bosing';setTimeout(()=>{t2=0;$('bClear').textContent='Hammasini tozalash'},3000)}};
+let t2=0;
+$('bPaste').onclick=()=>{let k=0;$('paste').value.split(/\r?\n/).forEach(l=>{const c=l.split(/\t|;/).map(s=>s.trim());if(c.length<3)return;const t=parseInt(c[0]);if(!(t>=1&&t<=10))return;
+ S.rooms.push({type:t,no:c[1]||'',area:(c[2]||'').replace(',','.'),seats:(c[3]||'').replace(',','.')});k++});$('paste').value='';drawRooms();render();toast(`${k} ta xona qo'shildi`)};
+const copy=async(txt,msg)=>{try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){$('jsonIn').value=txt;$('jsonIn').closest('details').open=true;toast("Nusxalab bo'lmadi — matn pastdagi maydonda")}};
+$('bCopy').onclick=()=>{const R=window.__R;copy(['Mezon\tMe\'yor\tHaqiqiy\tTalab\tHolat\tFarq\tManba',...R.C.map(x=>[x.g,x.norm,x.val??'',x.req??'',ST[x.st],x.diff,x.src].join('\t'))].join('\n'),'Natija nusxalandi — Excelga qo\'ying')};
+$('bJson').onclick=()=>copy(JSON.stringify(S),"Ma'lumot nusxalandi");
+$('bLoad').onclick=()=>{try{S=Object.assign(blank(),JSON.parse($('jsonIn').value));fillTop();drawProgs();drawRooms();drawOther();render();toast('Yuklandi')}catch(e){toast("JSON noto'g'ri")}};
+$('bSave').onclick=()=>doSave(false);
+$('bView').onclick=()=>copy(viewUrl(),"Ko'rish havolasi nusxalandi");
+$('bEditL').onclick=()=>copy(editUrl(),'Tahrirlash havolasi nusxalandi — faqat ishonchli hamkasblarga bering');
+$('bNew').onclick=()=>{location.href=location.pathname};
+$('bPrint').onclick=()=>window.print();
+$('bList').onclick=loadList;
+let delArm=0;$('bDel').onclick=async()=>{if(!delArm){delArm=1;$('bDel').textContent="Rostdan o'chirilsinmi? Yana bosing";setTimeout(()=>{delArm=0;$('bDel').textContent="Baholashni o'chirish"},3000);return}
+ try{const ok=await rpc('otm_delete',{p_id:cur.id,p_key:cur.key});if(ok!==true)throw new Error("huquq yo'q");location.href=location.pathname}catch(e){toast("O'chirib bo'lmadi: "+e.message)}};
+window.addEventListener('beforeunload',e=>{if(cur.dirty){e.preventDefault();e.returnValue=''}});
+const boot=()=>{fillTop();drawProgs();drawRooms();drawOther();render();applyRO();showLinks()};
+if(cur.id){stat('Yuklanmoqda…');rpc('otm_get',{p_id:cur.id}).then(r=>{const row=Array.isArray(r)?r[0]:r;
+ if(!row){stat('Bunday baholash topilmadi','err');cur.id=null;cur.editable=true;boot();return}
+ S=Object.assign(blank(),row.data||{});boot();cur.dirty=false;clearTimeout(saveT);
+ stat((cur.editable?'Tahrirlash rejimi':'Faqat ko\'rish rejimi')+' · saqlangan: '+tm(row.updated_at),cur.editable?'okk':'')})
+ .catch(e=>{stat('Yuklab bo\'lmadi: '+e.message,'err');cur.editable=false;boot()})}
+else boot();
+loadList();
+}
+</script>
+</body>
+</html>
